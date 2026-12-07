@@ -4,6 +4,7 @@ import Flow from "../components/Flow";
 import { Link } from "../components/Link";
 import { projects, byId, interests } from "../data/projects";
 import { tiers } from "../data/profile";
+import { chapter, accent } from "../data/atlas";
 
 const label = Object.fromEntries(interests.map((i) => [i.id, i.label]));
 const sourceNote = {
@@ -33,17 +34,18 @@ export default function CaseStudy({ id, onBack }) {
   useEffect(() => { h1.current?.focus({ preventScroll: true }); }, [id]);
 
   return (
-    <article className="case">
-      <header className="cs-head dark">
+    <article className="case" style={{ "--ac": accent[id] }}>
+      <header className="cs-head">
         <div className="wrap">
           <Link href="/" className="back" onGo={onBack}>Back to all work</Link>
-          <p className="meta">{p.maturity}</p>
+          <p className="mono cs-kick"><span className="chip-n">Case {chapter[id][0]} / {chapter[id][1]}</span>{p.maturity}</p>
           <h1 ref={h1} tabIndex={-1}>{p.name}</h1>
           <p className="cs-tag">{p.tagline}</p>
-          <ul className="tags">
-            {p.cats.map((c) => <li key={c} className="tag cat">{label[c]}</li>)}
-          </ul>
-          <p className="cs-status"><b>Status:</b> {p.status}</p>
+          <dl className="cs-facts">
+            <div><dt>Status</dt><dd>{p.status}</dd></div>
+            <div><dt>Kind of work</dt><dd>{p.cats.map((c) => label[c]).join(", ")}</dd></div>
+            <div><dt>Stack</dt><dd>{p.stack.slice(0, 4).join(", ")}</dd></div>
+          </dl>
         </div>
       </header>
       <div className="wrap cs-body">

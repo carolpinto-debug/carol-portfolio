@@ -1,9 +1,11 @@
+// The contents index. The first four also appear in the top bar.
 export const sections = [
-  ["work", "Work"],
-  ["explore", "Explore"],
+  ["work", "Selected work"],
+  ["explore", "All projects"],
+  ["journey", "Journey"],
   ["recognition", "Recognition"],
-  ["about", "About"],
-  ["skills", "Skills"],
+  ["skills", "Toolkit"],
   ["principles", "How I build"],
+  ["about", "About"],
   ["contact", "Contact"],
 ];

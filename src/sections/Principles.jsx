@@ -4,22 +4,32 @@ import { byId } from "../data/projects";
 
 export default function Principles() {
   return (
-    <section id="principles" className="sec dark">
+    <section id="principles" className="sec tint">
       <div className="wrap">
         <header className="sec-head">
-          <h2>How I build</h2>
-          <p>Six habits, each tied to a project where I applied it.</p>
+          <p className="mono sec-n">06 / How I build</p>
+          <div>
+            <h2>How I think. How I build.</h2>
+            <p>Six habits, each tied to a project where I applied it.</p>
+          </div>
         </header>
-        <ul className="prin">
-          {principles.map((x) => (
-            <li key={x.title}>
-              <h3>{x.title}</h3>
-              <p className="prin-s">{x.statement}</p>
-              <p>{x.proof}</p>
-              <Link href={`/work/${x.project}`} className="go">{byId[x.project].name}</Link>
-            </li>
-          ))}
-        </ul>
+        <ol className="prin">
+          {principles.map((x, i) => {
+            const s = byId[x.project].shots[0];
+            return (
+              <li key={x.title}>
+                <span className="pn">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="mono">{x.title}</p>
+                  <h3>{x.statement}</h3>
+                  <p>{x.proof}</p>
+                  <Link href={`/work/${x.project}`} className="go">{byId[x.project].name}</Link>
+                </div>
+                {s && <img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" />}
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

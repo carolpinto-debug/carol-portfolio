@@ -2,9 +2,8 @@ import { profile } from "../data/profile";
 
 export default function Footer() {
   return (
-    <footer className="ftr dark">
+    <footer className="ftr">
       <div className="wrap ftr-in">
-        <p className="ftr-mark">Carol Pinto</p>
         <p className="ftr-l">© 2026 Carol Sweedle Pinto. Built from scratch with React and Vite.</p>
         <p className="ftr-l">
           <a href={`mailto:${profile.email}`}>Email</a>

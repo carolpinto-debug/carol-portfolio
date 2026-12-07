@@ -2,35 +2,34 @@ import { Link } from "../components/Link";
 import { tiers, roles, certificates } from "../data/profile";
 
 const wins = [
-  { head: "First place", event: "Project Based Learning Day 2026", work: "DocuProof", p: "docuproof", note: "April 2026" },
-  { head: "First place", event: "NOESIS Ideathon 2026", work: "SAMPARK AI", p: "sampark", note: "August 2026" },
-  { head: "Special Recognition Grant Award", event: "FKCCI Inno-MANTHAN 2026, top 2 in the Private University category", work: "SAMPARK AI", p: "sampark", note: "September 2026, Vidhana Soudha, Bengaluru" },
+  { n: "01", head: "First place", event: "Project Based Learning Day 2026", work: "DocuProof", p: "docuproof", note: "April 2026" },
+  { n: "01", head: "First place", event: "NOESIS Ideathon 2026", work: "SAMPARK AI", p: "sampark", note: "August 2026" },
+  { n: "FKCCI", head: "Special Recognition Grant Award", event: "Inno-MANTHAN 2026, top 2 in the Private University category", work: "SAMPARK AI", p: "sampark", note: "September 2026, Vidhana Soudha, Bengaluru" },
 ];
 
 export default function Recognition() {
   const second = tiers.find((t) => t.tier === "Second place").items[0];
+  const all = [...wins, { n: "02", head: "Second place", event: second.event, work: second.work, p: second.project, note: second.note.split(".")[0] }];
   return (
-    <section id="recognition" className="sec light">
+    <section id="recognition" className="sec ink">
       <div className="wrap">
         <header className="sec-head">
-          <h2>Recognition and leadership</h2>
-          <p>Competition results with the project each one belongs to, then the roles I hold.</p>
+          <p className="mono sec-n">04 / Recognition</p>
+          <div>
+            <h2>Recognition and leadership</h2>
+            <p>Competition results with the project each one belongs to, then the roles I hold.</p>
+          </div>
         </header>
         <ol className="awards">
-          {wins.map((w) => (
+          {all.map((w) => (
             <li key={w.head + w.event}>
+              <span className="aw-n">{w.n}</span>
               <h3>{w.head}</h3>
               <p>{w.event}</p>
-              <p className="meta">{w.note}</p>
+              <p className="mono">{w.note}</p>
               <Link href={`/work/${w.p}`} className="go">{w.work}</Link>
             </li>
           ))}
-          <li>
-            <h3>Second place</h3>
-            <p>{second.event}</p>
-            <p className="meta">{second.note}</p>
-            <Link href={`/work/${second.project}`} className="go">{second.work}</Link>
-          </li>
         </ol>
         <div className="two">
           <div>

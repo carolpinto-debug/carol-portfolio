@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Nav from "./components/Nav";
-import Cursor from "./components/Cursor";
-import Marquee from "./components/Marquee";
 import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
 import Hero from "./sections/Hero";
-import Featured from "./sections/Featured";
+import Exhibits from "./sections/Exhibits";
+import Rail from "./components/Rail";
 import Explore from "./sections/Explore";
 import Recognition from "./sections/Recognition";
 import About from "./sections/About";
-import Capabilities from "./sections/Capabilities";
+import Toolkit from "./sections/Toolkit";
+import Journey from "./sections/Journey";
+import Proof from "./sections/Proof";
 import Principles from "./sections/Principles";
 import Contact from "./sections/Contact";
 import CaseStudy from "./pages/CaseStudy";
@@ -17,6 +18,17 @@ import { byId, projects } from "./data/projects";
 import { navigate, usePath } from "./router";
 import { go } from "./hooks";
 import "./index.css";
+import "./immersive.css";
+
+function Glow() {
+  const el = useRef(null);
+  useEffect(() => {
+    const mv = (e) => { el.current?.style.setProperty("--x", e.clientX + "px"); el.current?.style.setProperty("--y", e.clientY + "px"); };
+    addEventListener("pointermove", mv);
+    return () => removeEventListener("pointermove", mv);
+  }, []);
+  return <div ref={el} className="glow" aria-hidden="true" />;
+}
 
 const HOME_TITLE = "Carol Pinto | Computer Science and Data Science Engineering";
 
@@ -71,7 +83,7 @@ export default function App() {
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>
-      <Cursor />
+      <Glow />
       <Nav jump={jump} onPalette={() => setPalette(true)} goHome={goHome} />
       <main id="main">
         {id ? (
@@ -79,17 +91,19 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <Marquee />
-            <Featured />
+            <Proof />
+            <Exhibits />
             <Explore />
+            <Journey />
             <Recognition />
-            <About />
-            <Capabilities />
+            <Toolkit />
             <Principles />
+            <About />
             <Contact />
           </>
         )}
       </main>
+      {!id && <Rail />}
       <Footer />
       <CommandPalette open={palette} onClose={() => setPalette(false)} onOpenProject={openProject} jump={jump} />
     </>

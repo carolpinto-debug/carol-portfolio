@@ -32,3 +32,18 @@ Case studies have real URLs (`/work/docuproof`), so the host must send every pat
 ## Behaviour notes
 - Ctrl/Cmd + K opens search. On a case study, arrow keys move between projects and Esc goes back.
 - The custom cursor only appears on mouse devices. Reduced-motion settings stop the marquee and the sphere's movement.
+
+## Design: Systems Atlas
+
+Paper (#F1EFE7), ink (#171A1C), signal orange (#E65F3E), cobalt (#4059B8) and stone (#B8B9A6). Space Grotesk for headings, Inter for text, Instrument Serif for emphasis and large numerals, IBM Plex Mono for annotations.
+
+- `src/components/SystemsMap.jsx`: the hero map. Hover, focus or tap a project node to preview it.
+- `src/sections/`: Hero, Proof, Featured, Explore, Journey, Recognition, Toolkit, Principles, About, Contact.
+- `src/data/atlas.js`: chapter names and accent colours per project.
+- Motion is limited to the hero map and the case-study diagrams, and respects reduced motion.
+
+## Immersive layer
+
+- `src/components/Constellation.jsx`: the entry map. Nodes are projects, solid lines are shared technologies (computed from `skillGroups`), dotted lines are the same kind of work.
+- `src/demos/`: five small working demos (plan a day, draw a signature, SOS flow, hospital network model, silence score). Each is labelled on the page as a browser demo, not the real project.
+- `src/immersive.css`: styles for the entry map, exhibits, rail and pointer glow.
