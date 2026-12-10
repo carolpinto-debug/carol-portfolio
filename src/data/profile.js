@@ -22,9 +22,9 @@ export const principles = [
 ];
 
 export const roles = [
-  { title: "Secretary", org: "IEEE, SJEC", when: "2025 to present" },
+  { title: "Secretary", org: "IEEE SJEC Branch", when: "2025 to present" },
   { title: "Co-Organizer", org: "TEDxSJEC", when: "2026" },
-  { title: "Class Representative", org: "SJEC", when: "2024 to 2025" },
+  { title: "Class Representative (CSDS)", org: "SJEC", when: "2024 to 2025" },
   { title: "Cadet Corporal", org: "NCC Air Wing, SJEC", when: "2024 to 2025" },
 ];
 
